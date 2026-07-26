@@ -133,4 +133,44 @@ with col2:
             st.markdown('<br><b>📋 Clinical Alerts Log:</b>', unsafe_allow_html=True)
             with st.container(border=True):
                 st.markdown("<span style='color:gray;'>Waiting for inference run...</span>", unsafe_allow_html=True)
+st.write("---")
 
+# Section Header
+st.subheader("📋 Reference Guide & Clinical Ranges")
+
+# Reference Data Table
+reference_data = {
+    "Parameter": [
+        "Blood Glucose (mg/dL)",
+        "Blood Pressure (mmHg)",
+        "SpO2 Level (%)",
+        "Body Mass Index (BMI)"
+    ],
+    "Hypo / Low": [
+        "< 70",
+        "Systolic < 90",
+        "< 94%",
+        "< 18.5"
+    ],
+    "Normal Range": [
+        "70 – 140",
+        "90 – 120 (Systolic)",
+        "95 – 100%",
+        "18.5 – 24.9"
+    ],
+    "Hyper / High": [
+        "> 140",
+        "Systolic > 130",
+        "N/A",
+        "> 30 (Obese)"
+    ]
+}
+
+# Display interactive table
+st.dataframe(
+    reference_data, 
+    use_container_width=True, 
+    hide_index=True
+)
+
+st.caption("* Note: Values are provided for general reference and preliminary screening thresholds.")
